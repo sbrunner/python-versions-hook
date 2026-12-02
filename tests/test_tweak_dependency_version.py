@@ -122,6 +122,26 @@ test_pkg = "major"
             assert "test_pkg<3,>=2" in edit["project"]["dependencies"]
 
 
+def test_tweak_dependency_version_major_modifier_zero_version() -> None:
+    """Test major version modifier on a 0.x version, `>=0` excludes nothing and is omitted."""
+    with tempfile.NamedTemporaryFile(mode="w", suffix=".toml") as f:
+        f.write("""
+[project]
+dependencies = []
+
+[tool.poetry.dependencies]
+test_pkg = "0.4.5"
+
+[tool.tweak-poetry-dependencies-versions]
+test_pkg = "major"
+""")
+        f.flush()
+
+        with mra.EditTOML(Path(f.name)) as edit:
+            _tweak_dependency_version(edit)
+            assert "test_pkg<2" in edit["project"]["dependencies"]
+
+
 def test_tweak_dependency_version_minor_modifier() -> None:
     """Test minor version modifier."""
     with tempfile.NamedTemporaryFile(mode="w", suffix=".toml") as f:

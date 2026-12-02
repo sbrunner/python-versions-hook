@@ -591,7 +591,8 @@ def _replace_dependencies(
             version_max = None
             if dependency_config["modifier"] == "major":
                 version_min = [version_split[0]]
-                version_max = [version_split[0] + 1]
+                # The 0.x versions are unstable: allow the 0.x and the 1.x versions
+                version_max = [version_split[0] + 2 if version_split[0] == 0 else version_split[0] + 1]
             elif dependency_config["modifier"] == "minor":
                 version_min = version_split[0:2]
                 if len(version_min) == 2:
@@ -613,6 +614,11 @@ def _replace_dependencies(
                 if version_min == version_max:
                     requirement.specifier = packaging.specifiers.SpecifierSet(
                         f"== {'.'.join(map(str, version_min))}",
+                    )
+                elif version_min == [0]:
+                    # `>=0` excludes nothing, emit only the upper bound
+                    requirement.specifier = packaging.specifiers.SpecifierSet(
+                        f"<{'.'.join(map(str, version_max))}",
                     )
                 else:
                     requirement.specifier = packaging.specifiers.SpecifierSet(
