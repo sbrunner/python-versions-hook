@@ -94,7 +94,7 @@ And he will fill the PEP 631 `project.dependencies` and `project.optional-depend
 Poetry section with values that respect the configuration:
 
 - `present` => Just add the package as dependency.
-- `major` => Just fix the major version.
+- `major` => Just fix the major version; the `0.x` versions are unstable, the constraint is `<2` for them.
 - `minor` => Just fix the major and minor version.
 - `patch` => Just fix the major, minor and patch version.
 - `full` => Get the full version from the Poetry section.
