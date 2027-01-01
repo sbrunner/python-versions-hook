@@ -1,4 +1,4 @@
-# Copyright (c) 2026, Stéphane Brunner
+# Copyright (c) 2026-2027, Stéphane Brunner
 
 """
 Pytest suite for Python version detection in python-version-hook.
