@@ -31,7 +31,7 @@ prospector-profile-duplicated = "1.12.0"
 pytest = "9.2.0"
 types-requests = "2.33.0.20261030"
 ruff = "0.17.8"
-pylint = "4.2.1"
+pylint = "4.1.4"
 
 [tool.poetry-dynamic-versioning]
 enable = true
