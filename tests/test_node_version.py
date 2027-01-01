@@ -1,4 +1,4 @@
-# Copyright (c) 2026, Stéphane Brunner
+# Copyright (c) 2026-2027, Stéphane Brunner
 
 """
 Pytest suite for Node.js version detection and .pre-commit-config.yaml synchronization.
