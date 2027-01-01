@@ -12,4 +12,12 @@
     'github>camptocamp/gs-renovate-config-preset:security.json5#1.15.1',
   ],
   $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  packageRules: [
+    {
+      // Pylint 4.2 dropped the support of Python 3.10, which is still supported by this project
+      matchDepNames: ['pylint'],
+      matchManagers: ['poetry'],
+      allowedVersions: '<4.2',
+    },
+  ],
 }
